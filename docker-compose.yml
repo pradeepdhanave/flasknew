@@ -1,0 +1,29 @@
+services:
+  todo-mongo:
+    image: mongo:7.0
+    container_name: todo-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  todo-backend:
+    build: ./backend
+    container_name: todo-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://todo-mongo:27017/
+    depends_on:
+      - todo-mongo
+
+  todo-frontend:
+    build: ./frontend
+    container_name: todo-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - todo-backend
+
+volumes:
+  mongo_data:
